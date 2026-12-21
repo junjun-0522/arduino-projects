@@ -37,3 +37,44 @@ void loop() {
 ### Next
 - Rebuild the same circuit on a breadboard
 - Blink two LEDs alternately
+
+## 02. Two LEDs Blinking Alternately (Tinkercad Circuits)
+
+![Two LEDs alternate](02-two-led-alternate.png)
+
+**Date:** 2026-12-21
+**Tool:** Tinkercad Circuits (simulation)
+
+### Circuit
+- Arduino pin 7 → 220Ω resistor → LED (+, bent leg) → LED (−, straight leg) → GND
+- Arduino pin 8 → 1kΩ resistor → LED (+, bent leg) → LED (−, straight leg) → GND
+- Both LEDs share the same GND pin.
+
+### Code
+```cpp
+void setup() {
+  pinMode(7, OUTPUT);
+  pinMode(8, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(7, HIGH);
+  digitalWrite(8, LOW);
+  delay(200);
+  digitalWrite(7, LOW);
+  digitalWrite(8, HIGH);
+  delay(800);
+}
+```
+
+### What I learned
+- `HIGH` = the pin outputs 5V, so current flows and the LED turns on. `LOW` = 0V, no current, LED turns off.
+- Arduino code is case-sensitive. `Low` / `High` gave a "was not declared in this scope" error. It must be `LOW` / `HIGH`. "must capitailze"
+- In an error like `8:19`, 8 is the line number and 19 is the character position.
+- One `delay()` holds the state of all pins at once.
+  - 200 / 800: pin 7 LED is on for 200ms, then pin 8 LED is on for 800ms. One cycle = 1000ms.
+- Smaller resistor → more current → brighter LED. The pin 7 LED (220Ω) was brighter than the pin 8 LED (1kΩ).
+- Read resistor color bands with the gold/silver band on the right. Reading from the wrong end gives the wrong value.
+
+### Next
+- Rebuild on a breadboard with the real kit
