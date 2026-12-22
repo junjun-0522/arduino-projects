@@ -78,3 +78,63 @@ void loop() {
 
 ### Next
 - Rebuild on a breadboard with the real kit
+
+
+## 03. Potentiometer, LED Gauge, and kPa Conversion (Tinkercad Circuits)
+
+![Potentiometer LED gauge](03-pot-led-gauge.png)
+
+**Date:** 2026-12-22
+**Tool:** Tinkercad Circuits (simulation)
+
+### Circuit
+- Potentiometer: left leg → 5V, middle leg → A0, right leg → GND
+- Arduino pin 7 → 220Ω resistor → LED → GND
+- Arduino pin 8 → 1kΩ resistor → LED → GND
+
+The potentiometer stands in for a pressure sensor (MPX5010DP), which also outputs a voltage.
+
+### Code
+```cpp
+void setup() {
+  Serial.begin(9600);
+  pinMode(7, OUTPUT);
+  pinMode(8, OUTPUT);
+}
+
+void loop() {
+  int value = analogRead(A0);
+  float voltage = value * 5.0 / 1023.0;
+  float kPa = (voltage / 5.0 - 0.04) / 0.09;
+  Serial.println(kPa);
+
+  if (value > 300) {
+    digitalWrite(7, HIGH);
+  } else {
+    digitalWrite(7, LOW);
+  }
+
+  if (value > 700) {
+    digitalWrite(8, HIGH);
+  } else {
+    digitalWrite(8, LOW);
+  }
+
+  delay(100);
+}
+```
+
+### What I learned
+- `analogRead(A0)` reads 0V to 5V as a number from 0 to 1023.
+- `if / else`: turn the LED on above a threshold, otherwise turn it off.
+  - 0 to 300: no LEDs, 301 to 700: pin 7 only, 701 to 1023: both LEDs
+  - My first version used a range (`value > 300 && value <= 700`), so pin 7 turned off above 700. A gauge only needs `value > 300`.
+- "Less than or equal" is `<=`, not `<==`. Only one equal sign, not two
+- A variable must be declared/defined before it is used. Printing `voltage` above the line that creates it gave "was not declared in this scope". -> I kind of struggled in here.
+- `int` holds whole numbers, `float` holds decimals.
+- The program is: read → convert → show. Number → voltage → kPa.
+  - Knob at the two ends: -0.44 kPa (0V) and 10.67 kPa (5V)
+
+### Next
+- Rebuild on a breadboard with the real kit
+- Replace the potentiometer with the real pressure sensor
