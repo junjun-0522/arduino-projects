@@ -138,3 +138,43 @@ void loop() {
 ### Next
 - Rebuild on a breadboard with the real kit
 - Replace the potentiometer with the real pressure sensor
+
+
+## 04. LED Blink on a Real Breadboard (Arduino UNO)
+
+![LED blinking on a breadboard](04-breadboard-led.gif)
+
+**Date:** 2026-12-28
+**Tool:** Real Arduino UNO, breadboard, Arduino IDE
+
+### Circuit
+Arduino pin 7 → 220Ω resistor → LED (+, long leg) → LED (−, short leg) → GND
+
+Same circuit as 01, but built by hand with real parts.
+
+### Code
+```cpp
+void setup() {
+  pinMode(7, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(7, HIGH);
+  delay(100);
+  digitalWrite(7, LOW);
+  delay(900);
+}
+```
+
+### What I learned
+- On a breadboard, the 5 holes A to E with the same number are connected inside. Parts in the same numbered line are joined, like with a wire.
+- My LED did not turn on at first. I had two mistakes:
+  - I used a 10kΩ resistor (brown, black, orange, gold) instead of 220Ω (red, red, brown, gold). Too much resistance makes the LED very dim.
+  - One resistor leg was one line off, in the same line as GND. The current skipped the LED and went straight to GND.
+- To upload to a real board: select the board and port, then press the → (Upload) button.
+- The code stays on the board, so it runs again when I plug the USB back in.
+- Unplug the USB before moving parts.
+
+### Next
+- Rebuild the LED gauge with the real potentiometer
+- Replace the potentiometer with the real pressure sensor
