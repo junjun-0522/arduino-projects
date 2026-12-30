@@ -178,3 +178,60 @@ void loop() {
 ### Next
 - Rebuild the LED gauge with the real potentiometer
 - Replace the potentiometer with the real pressure sensor
+
+
+## 05. LED Gauge with a Real Potentiometer (Arduino UNO)
+
+![LED gauge with both LEDs on](05-led-gauge.jpg)
+
+Turning the knob switches the pin 7 LED (recorded before I added the second LED):
+
+![Turning the potentiometer](05-knob.gif)
+
+**Date:** 2026-12-31
+**Tool:** Real Arduino UNO, breadboard, Arduino IDE
+
+### Circuit
+- Potentiometer: one outer leg → 5V, middle leg → A0, other outer leg → GND
+- Arduino pin 7 → 220Ω resistor → red LED → GND
+- Arduino pin 8 → 220Ω resistor → blue LED → GND
+
+Same idea as 03, but built by hand with real parts.
+
+### Code
+```cpp
+void setup() {
+  Serial.begin(9600);
+  pinMode(7, OUTPUT);
+  pinMode(8, OUTPUT);
+}
+
+void loop() {
+  int value = analogRead(A0);
+  Serial.println(value);
+
+  if (value > 300) {
+    digitalWrite(7, HIGH);
+  } else {
+    digitalWrite(7, LOW);
+  }
+
+  if (value > 700) {
+    digitalWrite(8, HIGH);
+  } else {
+    digitalWrite(8, LOW);
+  }
+
+  delay(100);
+}
+```
+
+### What I learned
+- `value` is a box that holds the knob reading (0 to 1023). The `if` checks that box to decide which LEDs turn on.
+  - 0 to 300: no LEDs, 301 to 700: pin 7 only, 701 to 1023: both LEDs
+- With nothing connected to A0, the reading is random, so the LED can flicker. Connecting the potentiometer fixes it.
+- `Serial.begin(9600)` starts the connection to the computer, and `Serial.println(value)` sends the number so I can see it.
+- The two outer legs of the potentiometer can be swapped. Only the turning direction changes. The middle leg must go to A0.
+
+### Next
+- Replace the potentiometer with the real pressure sensor (MPX5010DP)
